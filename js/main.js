@@ -16,14 +16,13 @@
   hello.dataset.en = 'Hi, I\'m <span class="grad">Francesco Lorè</span>';
   i18n.push(hello);
 
-  let lang = localStorage.getItem('lang') || ((navigator.language || 'it').startsWith('it') ? 'it' : 'en');
+  let lang = (navigator.language || 'it').toLowerCase().startsWith('it') ? 'it' : 'en';
   const langBtn = $('#lang');
   function setLang(l) {
     lang = l;
     document.documentElement.lang = l;
     i18n.forEach(el => (el.innerHTML = el.dataset[l]));
     langBtn.textContent = l === 'it' ? 'EN' : 'IT';
-    localStorage.setItem('lang', l);
     document.title = 'Francesco Lorè — AI Engineer & AI Architect';
     typer.reset();
   }
