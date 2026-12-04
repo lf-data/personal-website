@@ -147,6 +147,12 @@ h2{font-size:clamp(1.9rem,4vw,3rem);line-height:1.12;letter-spacing:-.03em;font-
 .lang-tag{align-self:flex-start;font:500 .72rem var(--mono);padding:4px 10px;border-radius:8px;background:rgba(124,108,255,.15);color:#b8afff}
 .arrow{position:absolute;top:22px;right:26px;font-style:normal;font-size:1.4rem;color:var(--muted);transition:.3s}
 .proj:hover .arrow{color:var(--b);transform:translate(4px,-4px)}
+.mail-line{margin-top:18px;font:500 .95rem var(--mono)}
+.mail-line a{color:var(--b);border-bottom:1px solid transparent;transition:.2s}
+.mail-line a:hover{border-color:var(--b)}
+.contact .mail-line{margin-top:0;margin-bottom:6px}
+.footer a[href^="mailto"]{color:inherit;text-decoration:underline}
+.proj.soon{border-style:dashed}
 .more{text-align:center;margin-top:34px}
 .more a{color:var(--b);font-weight:600;border-bottom:1px solid transparent;transition:.2s}
 .more a:hover{border-color:var(--b)}
@@ -154,7 +160,6 @@ h2{font-size:clamp(1.9rem,4vw,3rem);line-height:1.12;letter-spacing:-.03em;font-
 /* SKILLS */
 .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 .sk{padding:28px}
-.sk:first-child{grid-column:span 2}
 .sk h3{font:600 .85rem var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--b);margin-bottom:16px}
 .pills{display:flex;flex-wrap:wrap;gap:10px}
 .pills span{font-size:.85rem;padding:8px 16px;transition:.25s;color:var(--text)}

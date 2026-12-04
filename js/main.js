@@ -6,8 +6,8 @@
 
   /* ---------- Language (IT / EN) ---------- */
   const roles = {
-    it: ['AI Engineer', 'AI Architect', 'Generative AI Specialist', 'Agentic AI & RAG Specialist'],
-    en: ['AI Engineer', 'AI Architect', 'Generative AI Specialist', 'Agentic AI & RAG Specialist']
+    it: ['AI Engineer', 'Document AI', 'GenAI su Azure'],
+    en: ['AI Engineer', 'Document AI', 'GenAI on Azure']
   };
   const i18n = $$('[data-en]');
   i18n.forEach(el => (el.dataset.it = el.innerHTML));
@@ -16,6 +16,10 @@
   hello.dataset.en = 'Hi, I\'m <span class="grad">Francesco Lorè</span>';
   i18n.push(hello);
 
+  const meta = {
+    it: { title: 'Francesco Lorè — AI Engineer | Document AI e GenAI su Azure', desc: $('meta[name="description"]').content },
+    en: { title: 'Francesco Lorè — AI Engineer | Document AI and GenAI on Azure', desc: 'Francesco Lorè, AI Engineer based in Bari. I build Document AI and generative AI solutions on Azure: RAG, information extraction from documents, chatbots and agents.' }
+  };
   let lang = (navigator.language || 'it').toLowerCase().startsWith('it') ? 'it' : 'en';
   const langBtn = $('#lang');
   function setLang(l) {
@@ -23,7 +27,8 @@
     document.documentElement.lang = l;
     i18n.forEach(el => (el.innerHTML = el.dataset[l]));
     langBtn.textContent = l === 'it' ? 'EN' : 'IT';
-    document.title = 'Francesco Lorè — AI Engineer & AI Architect';
+    document.title = meta[l].title;
+    $('meta[name="description"]').content = meta[l].desc;
     typer.reset();
   }
   langBtn.addEventListener('click', () => setLang(lang === 'it' ? 'en' : 'it'));
@@ -149,15 +154,6 @@
   }
   resize();
   reduced ? draw() : requestAnimationFrame(draw);
-
-  /* ---------- Email (not in the page source as plain text) ---------- */
-  const m = () => 'mailto:' + atob('ZmxvcmU5ODE5QGdtYWlsLmNvbQ==');
-  $$('a.mail').forEach(a => {
-    const arm = () => { a.href = m(); };
-    a.addEventListener('pointerenter', arm);
-    a.addEventListener('focus', arm);
-    a.addEventListener('click', e => { e.preventDefault(); location.href = m(); });
-  });
 
   /* ---------- Cursor glow ---------- */
   const cg = $('#cg');
