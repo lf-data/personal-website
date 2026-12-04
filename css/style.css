@@ -405,3 +405,13 @@ html,body{max-width:100%;overflow-x:hidden}
 .burger span:first-child{top:16px}.burger span:last-child{top:26px}
 .burger.open span:first-child,.burger.open span:last-child{top:21px}
 .lang{min-height:40px}
+
+/* nav: keep logo and controls readable over content while scrolling */
+.nav .logo{justify-self:start}
+.nav.scrolled .logo{padding:5px 10px 5px 11px;border-radius:99px;background:rgba(13,16,32,.78);border:1px solid var(--line);backdrop-filter:blur(18px);box-shadow:0 10px 40px -12px rgba(0,0,0,.6)}
+.nav.scrolled .lang{background:rgba(13,16,32,.78);backdrop-filter:blur(18px)}
+@media(max-width:960px){
+  .nav.scrolled{background:rgba(7,9,18,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding-block:8px}
+  .nav.scrolled .logo,.nav.scrolled .lang{background:none;border:0;box-shadow:none;backdrop-filter:none;padding:0}
+  .nav.scrolled .lang{border:1px solid var(--line);padding:7px 12px}
+}
