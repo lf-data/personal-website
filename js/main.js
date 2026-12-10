@@ -17,8 +17,8 @@
   i18n.push(hello);
 
   const meta = {
-    it: { title: 'Francesco Lorè — AI Engineer | Document AI e GenAI su Azure', desc: $('meta[name="description"]').content },
-    en: { title: 'Francesco Lorè — AI Engineer | Document AI and GenAI on Azure', desc: 'Francesco Lorè, AI Engineer based in Bari. I build Document AI and generative AI solutions on Azure: RAG, information extraction from documents, chatbots and agents.' }
+    it: { title: 'Francesco Lorè · AI Engineer | Document AI e RAG in produzione', desc: $('meta[name="description"]').content },
+    en: { title: 'Francesco Lorè · AI Engineer | Document AI and RAG in production', desc: 'AI Engineer based in Bari, Italy. I design and run in production systems that read business documents and answer questions about them: RAG, information extraction, document process automation.' }
   };
   let lang = (navigator.language || 'it').toLowerCase().startsWith('it') ? 'it' : 'en';
   const langBtn = $('#lang');
@@ -69,7 +69,7 @@
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* ---------- Reveal + counters ---------- */
+  /* ---------- Reveal ---------- */
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (!e.isIntersecting) return;
@@ -82,21 +82,6 @@
     io.observe(el);
   });
 
-  const cio = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      const el = e.target, target = +el.dataset.count, suf = el.dataset.suffix || '';
-      cio.unobserve(el);
-      if (reduced) { el.textContent = target + suf; return; }
-      const t0 = performance.now(), dur = 1400;
-      (function step(t) {
-        const p = Math.min((t - t0) / dur, 1);
-        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + suf;
-        if (p < 1) requestAnimationFrame(step);
-      })(t0);
-    });
-  }, { threshold: .6 });
-  $$('[data-count]').forEach(el => cio.observe(el));
 
   /* ---------- Card spotlight + tilt ---------- */
   $$('.card, .proj').forEach(el => {
