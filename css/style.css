@@ -198,6 +198,7 @@ h2{font-size:clamp(1.9rem,4vw,3rem);line-height:1.12;letter-spacing:-.03em;font-
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
+  .term .ln{opacity:1;transform:none}
 }
 
 
@@ -397,3 +398,8 @@ html,body{max-width:100%;overflow-x:hidden}
   .nav.scrolled .logo,.nav.scrolled .lang{background:none;border:0;box-shadow:none;backdrop-filter:none;padding:0}
   .nav.scrolled .lang{border:1px solid var(--line);padding:7px 12px}
 }
+
+/* ================= ACCESSIBILITY ================= */
+.skip{position:fixed;top:-60px;left:16px;z-index:400;padding:10px 18px;border-radius:12px;background:var(--a);color:#fff;font-weight:600;transition:top .2s}
+.skip:focus{top:16px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--b);outline-offset:3px;border-radius:8px}
