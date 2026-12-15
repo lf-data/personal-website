@@ -1,0 +1,27 @@
+# Francesco Lorè
+
+> AI Engineer based in Bari, Italy. Works on AI systems that read business documents, extract the information that matters and answer questions about them (Document AI, RAG), with attention to keeping them reliable in production. Python, FastAPI, Microsoft Azure, AWS.
+
+Site languages: Italian (default) and English (toggle on the same page).
+
+## Pages
+
+- [Home](https://francescolore.it/): about, areas of work, experience, work projects, open-source repositories, contacts
+- [Privacy](https://francescolore.it/privacy.html): privacy notice (the site collects no personal data)
+
+## Profiles
+
+- [LinkedIn](https://www.linkedin.com/in/francesco-lore/)
+- [GitHub](https://github.com/lf-data)
+
+## Experience (summary)
+
+- RINA Consulting, Generative AI & Machine Learning Engineer, 01/2026 to present
+- Lutech, AI Architect, 11/2024 to 01/2026
+- Lutech, AI Developer, 01/2023 to 11/2024
+- PwC Italy, Data Analytics Associate, 04/2022 to 01/2023
+- MSc Data Analytics for Business, Università Cattolica del Sacro Cuore
+
+## Contact
+
+- Email: flore9819@gmail.com

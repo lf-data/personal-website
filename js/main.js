@@ -6,8 +6,8 @@
 
   /* ---------- Language (IT / EN) ---------- */
   const roles = {
-    it: ['AI Engineer', 'Document AI', 'GenAI su Azure'],
-    en: ['AI Engineer', 'Document AI', 'GenAI on Azure']
+    it: ['AI Engineer', 'Document AI', 'RAG in produzione'],
+    en: ['AI Engineer', 'Document AI', 'RAG in production']
   };
   const i18n = $$('[data-en]');
   i18n.forEach(el => (el.dataset.it = el.innerHTML));
@@ -53,8 +53,8 @@
 
   /* ---------- Nav ---------- */
   const nav = $('#nav'), menu = $('#menu'), burger = $('#burger'), bar = $('#progress');
-  burger.addEventListener('click', () => { burger.classList.toggle('open'); menu.classList.toggle('open'); });
-  $$('#menu a').forEach(a => a.addEventListener('click', () => { burger.classList.remove('open'); menu.classList.remove('open'); }));
+  burger.addEventListener('click', () => { const o = menu.classList.toggle('open'); burger.classList.toggle('open', o); burger.setAttribute('aria-expanded', o); });
+  $$('#menu a').forEach(a => a.addEventListener('click', () => { burger.classList.remove('open'); menu.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }));
   const links = $$('#menu a:not(.cta-nav)');
   const sections = links.map(a => $(a.getAttribute('href')));
   function onScroll() {
@@ -135,8 +135,9 @@
       ctx.fillStyle = 'rgba(200,205,255,.75)';
       ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 6.283); ctx.fill();
     }
-    requestAnimationFrame(draw);
+    if (!reduced) requestAnimationFrame(draw);
   }
+  if (reduced) addEventListener('resize', draw);
   resize();
   reduced ? draw() : requestAnimationFrame(draw);
 
